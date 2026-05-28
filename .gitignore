@@ -1,0 +1,102 @@
+# Arduino Build Artifacts
+build/
+*.o
+*.a
+*.so
+*.o.d
+core.a
+*.elf
+*.hex
+
+# Arduino IDE Cache & Backup
+*.backup
+*.tmp
+.DS_Store
+Thumbs.db
+
+# IDE Configuration
+.vscode/
+.vscode-iot/
+.idea/
+*.sublime-project
+*.sublime-workspace
+*.pro
+*.qbs
+eclipse/
+
+# PlatformIO
+.pio/
+.pioenvs/
+.piolibdeps/
+platformio.ini.bak
+
+# VS Code Extensions
+extensions/
+
+# Python / venv (for API folder)
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environment
+.venv
+.env
+.env.local
+
+# Logs
+*.log
+*.logs
+debug.log
+npm-debug.log*
+
+# OS-specific
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+*.lnk
+
+# Node.js (if applicable)
+node_modules/
+package-lock.json
+yarn.lock
+
+# Arduino Sketches Backup
+*.ino.bak
+*.ino.backup
+
+# Serial Monitor Output
+*.serial
+*.tlog
+
+# External Libraries (usually installed via IDE)
+libraries/
+
+# Temporary Files
+*.tmp
+*.temp
+*.orig
+
+# Uploaded Sketches (built files)
+*.bin
