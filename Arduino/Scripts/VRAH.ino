@@ -24,6 +24,7 @@ void setup() {
   pinMode(PIN_BUZ_PAS, OUTPUT);
   myServo.attach(PIN_SERVO);
   myServo.write(90);
+  selfTest();
   Serial.println(F("Ready"));
 }
 
@@ -187,6 +188,73 @@ void sceneChase() {
   allOff();
   myServo.write(90);
 }
+
+// =====================
+// SELF TEST
+// =====================
+void selfTest() {
+  Serial.println(F("=== SELF TEST START ==="));
+  
+  // LED Testing
+  Serial.println(F("Testing LEDs..."));
+  
+  // RED LED
+  digitalWrite(PIN_RED, HIGH);
+  delay(500);
+  digitalWrite(PIN_RED, LOW);
+  delay(100);
+  
+  // YELLOW LED
+  digitalWrite(PIN_YELLOW, HIGH);
+  delay(500);
+  digitalWrite(PIN_YELLOW, LOW);
+  delay(100);
+  
+   // WHITE LED
+  digitalWrite(PIN_WHITE, HIGH);
+  delay(500);
+  digitalWrite(PIN_WHITE, LOW);
+  delay(100);
+
+  // BLUE LED (PWM)
+  analogWrite(PIN_BLUE, 255);
+  delay(500);
+  analogWrite(PIN_BLUE, 0);
+  delay(100);
+  
+  // GREEN LED (PWM)
+  analogWrite(PIN_GREEN, 255);
+  delay(500);
+  analogWrite(PIN_GREEN, 0);
+  delay(100);
+   
+  
+  // Passive Buzzer Testing
+  Serial.println(F("Testing passive buzzer..."));
+  tone(PIN_BUZ_PAS, 440, 500);  // A4 note, 500ms
+  delay(600);
+  
+  // Active Buzzer Testing
+  Serial.println(F("Testing active buzzer..."));
+  for (int i = 0; i < 2; i++) {
+    digitalWrite(PIN_BUZ_ACT, HIGH);
+    delay(100);
+    digitalWrite(PIN_BUZ_ACT, LOW);
+    delay(100);
+  }
+  
+  // Servo Testing
+  Serial.println(F("Testing servo..."));
+  servoSlow(0);
+  delay(300);
+  servoSlow(180);
+  delay(300);
+  servoSlow(90);
+  
+  Serial.println(F("=== SELF TEST COMPLETE ==="));
+  allOff();
+}
+
 // =====================
 // COMMAND PARSER
 // =====================
