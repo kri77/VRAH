@@ -67,6 +67,22 @@ TN:440:500     → 440Hz tone for 500ms
 
 **Full command reference** available in [VRAH wiring.md](./Arduino/Docs/VRAH%20wiring.md#command-protocol)
 
+### Command-Line Interface (CLI)
+
+A simple Python CLI is implemented in `API/cli.py` so you can send commands directly to the Arduino over USB without using the Serial Monitor.
+
+Example usage:
+
+```
+python API/cli.py SC:THUNDER
+python API/cli.py L:R:1
+python API/cli.py SV:90:S
+```
+
+The CLI auto-detects a connected Arduino-compatible serial port and forwards the command over 9600 baud. The supported command set is documented in `COMMANDS.md`.
+
+> Note: The CLI requires Python and the `pyserial` package (`pip install pyserial`).
+
 ## Requirements
 
 - **Hardware:**
@@ -92,7 +108,7 @@ TN:440:500     → 440Hz tone for 500ms
 The `API/` folder contains optional REST/HTTP endpoints for remote story triggering. The `MCP/` folder holds additional protocol modules for integration with larger systems.
 
 ## License
-MIT
+[MIT](./LICENSE)
 
 ## Author
 
